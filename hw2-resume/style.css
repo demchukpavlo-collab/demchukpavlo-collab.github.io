@@ -175,31 +175,6 @@ h2 {
     background: linear-gradient(90deg, #2ec4a6, #1d6f8f);
 }
 
-.cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-}
-
-.card {
-    flex: 1 1 200px;
-    padding: 16px;
-    border: 1px solid #dde5e3;
-    border-top: 4px solid #2ec4a6;
-    border-radius: 8px;
-    color: inherit;
-    text-decoration: none;
-    transition: transform 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-}
-
-.card h3 {
-    margin: 0 0 6px;
-}
-
 .gallery {
     display: flex;
     flex-wrap: wrap;
