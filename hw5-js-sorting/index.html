@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Task 1 — Сортування масивів</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7f6;
+            color: #222;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+        h1 { color: #1d6f8f; margin-top: 0; }
+        .panel {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+        label { font-weight: bold; display: block; margin-bottom: 6px; }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+        }
+        .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        button {
+            padding: 10px 16px;
+            font-size: 15px;
+            border: none;
+            border-radius: 6px;
+            background: #2ec4a6;
+            color: #fff;
+            cursor: pointer;
+        }
+        button:hover { background: #1d6f8f; }
+        button.secondary { background: #6c757d; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e3e8e7; }
+        th { background: #f0f4f3; }
+        code { background: #f0f4f3; padding: 2px 6px; border-radius: 4px; }
+        .ok { color: #198754; font-weight: bold; }
+        .fail { color: #dc3545; font-weight: bold; }
+        .error { color: #dc3545; }
+        a { color: #1d6f8f; }
+    </style>
+</head>
+<body>
+    <h1>JS Task 1: масиви та цикли</h1>
+    <p>Три алгоритми сортування без використання <code>Array.sort()</code>. Код: <a href="sorting.js">sorting.js</a></p>
+
+    <div class="panel">
+        <label for="input">Введіть числа через кому або пробіл:</label>
+        <input type="text" id="input" value="64, 34, 25, 12, 22, 11, 90, 5">
+        <div class="buttons">
+            <button id="sortBtn">Відсортувати</button>
+            <button id="randomBtn" class="secondary">Випадковий масив</button>
+        </div>
+        <p id="error" class="error"></p>
+    </div>
+
+    <div class="panel">
+        <table>
+            <thead>
+                <tr><th>Алгоритм</th><th>Результат</th><th>Перевірка</th></tr>
+            </thead>
+            <tbody id="results"></tbody>
+        </table>
+    </div>
+
+    <p><a href="../">← На головну</a></p>
+
+    <script src="sorting.js"></script>
+    <script>
+        const input = document.getElementById('input');
+        const results = document.getElementById('results');
+        const error = document.getElementById('error');
+
+        const algorithms = [
+            { name: 'Bubble Sort (бульбашкою)', fn: bubbleSort },
+            { name: 'Selection Sort (вибором)', fn: selectionSort },
+            { name: 'Insertion Sort (вставками)', fn: insertionSort }
+        ];
+
+        // перевірка, що масив відсортований за зростанням — теж без sort()
+        function isSorted(arr) {
+            for (let i = 0; i < arr.length - 1; i++) {
+                if (arr[i] > arr[i + 1]) return false;
+            }
+            return true;
+        }
+
+        function parseInput(text) {
+            const parts = text.split(/[\s,;]+/).filter(p => p !== '');
+            const numbers = [];
+            for (const p of parts) {
+                const n = Number(p);
+                if (Number.isNaN(n)) {
+                    throw new Error(`"${p}" — не число`);
+                }
+                numbers.push(n);
+            }
+            return numbers;
+        }
+
+        function run() {
+            error.textContent = '';
+            results.innerHTML = '';
+            let numbers;
+            try {
+                numbers = parseInput(input.value);
+            } catch (e) {
+                error.textContent = 'Помилка: ' + e.message;
+                return;
+            }
+
+            for (const algo of algorithms) {
+                const sorted = algo.fn(numbers);
+                const ok = isSorted(sorted) && sorted.length === numbers.length;
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${algo.name}</td><td><code>[${sorted.join(', ')}]</code></td>` +
+                    `<td class="${ok ? 'ok' : 'fail'}">${ok ? '✔ OK' : '✘ Помилка'}</td>`;
+                results.appendChild(row);
+                console.log(algo.name, sorted);
+            }
+        }
+
+        document.getElementById('sortBtn').addEventListener('click', run);
+        document.getElementById('randomBtn').addEventListener('click', () => {
+            const arr = [];
+            for (let i = 0; i < 10; i++) {
+                arr.push(Math.floor(Math.random() * 100) - 20);
+            }
+            input.value = arr.join(', ');
+            run();
+        });
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') run();
+        });
+
+        run();
+    </script>
+</body>
+</html>
