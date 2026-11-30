@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPortal — Student Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f1f3f5; }
+        .navbar-brand span { color: #0d6efd; }
+        .stat { font-size: 1.75rem; font-weight: 700; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Edu<span>PORTAL</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Schedule</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Account</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                            <li><a class="dropdown-item" href="#">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Log out</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4 flex-grow-1">
+
+        <!-- Hero -->
+        <div class="p-4 p-md-5 mb-4 bg-white rounded-3 shadow-sm border">
+            <h1 class="display-6 fw-bold">Welcome back, Academic Developer!</h1>
+            <p class="lead text-secondary col-lg-8">
+                The reference implementation demonstrates a fully responsive dashboard using the
+                Bootstrap 5.3 grid system, advanced system forms, panel cards, and interactive components.
+            </p>
+            <a href="#" class="btn btn-primary btn-lg me-2 mb-2">View Syllabus</a>
+            <a href="#registration" class="btn btn-outline-secondary btn-lg mb-2">Quick Start</a>
+        </div>
+
+        <!-- Cards row -->
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-primary text-white fw-semibold">Current Engineering</div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Bootstrap 5 Component Mastery</h5>
+                        <p class="card-text text-secondary">Learn to master responsive utilities, grid breakpoints, flexbox mapping, and utility-first UI tooling.</p>
+                        <div class="d-flex justify-content-between small mt-auto">
+                            <span>Progress</span><span>75%</span>
+                        </div>
+                        <div class="progress mb-3" role="progressbar" aria-label="Course progress" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-success" style="width: 75%"></div>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary w-100">Resume Module</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-warning fw-semibold">Upcoming Deadlines</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="fw-semibold">Grid System Layout Lab</div>
+                                <small class="text-secondary">Due in 2 days</small>
+                            </div>
+                            <span class="badge text-bg-danger">Urgent</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="fw-semibold">Form Validation Hook</div>
+                                <small class="text-secondary">Due in 5 days</small>
+                            </div>
+                            <span class="badge text-bg-secondary">Normal</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="fw-semibold">Accessible Navbar Audit</div>
+                                <small class="text-secondary">Due next week</small>
+                            </div>
+                            <span class="badge text-bg-info">Low</span>
+                        </li>
+                    </ul>
+                    <div class="card-body mt-auto">
+                        <a href="#" class="btn btn-dark w-100">View All Tasks</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-dark text-white fw-semibold">Academic Overview</div>
+                    <div class="card-body d-flex flex-column">
+                        <div class="row g-3 text-center mb-3">
+                            <div class="col-6">
+                                <div class="border rounded p-3">
+                                    <div class="stat text-primary">4.8</div>
+                                    <small class="text-secondary text-uppercase">Current GPA</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border rounded p-3">
+                                    <div class="stat text-success">12</div>
+                                    <small class="text-secondary text-uppercase">Passed</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border rounded p-3">
+                                    <div class="stat text-warning">2</div>
+                                    <small class="text-secondary text-uppercase">Active</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border rounded p-3">
+                                    <div class="stat text-info">98%</div>
+                                    <small class="text-secondary text-uppercase">Attendance</small>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline-secondary w-100 mt-auto">Download Transcript</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration form -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm" id="registration">
+                    <div class="card-body p-4">
+                        <h2 class="h4 fw-bold">Course Registration &amp; Audit</h2>
+                        <p class="text-secondary">Please complete the configuration profile below to assign student groups and resources.</p>
+
+                        <form id="regForm" class="needs-validation" novalidate>
+                            <h3 class="h6 fw-semibold border-bottom pb-2 mt-4">Personal Information</h3>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" placeholder="Jane Doe" required>
+                                    <div class="invalid-feedback">Please enter your full name.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" placeholder="student@university.edu" required>
+                                    <div class="invalid-feedback">Please enter a valid email.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="studentId" class="form-label">Student ID</label>
+                                    <input type="text" class="form-control" id="studentId" placeholder="e.g. 2026-0451" required>
+                                    <div class="invalid-feedback">Student ID is required.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="term" class="form-label">Enrollment Term</label>
+                                    <select class="form-select" id="term" required>
+                                        <option value="">Choose...</option>
+                                        <option>Fall 2026</option>
+                                        <option>Spring 2027</option>
+                                        <option>Summer 2027</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a term.</div>
+                                </div>
+                            </div>
+
+                            <h3 class="h6 fw-semibold border-bottom pb-2 mt-4">Course Preferences</h3>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="spec" class="form-label">Primary Specialization Track</label>
+                                    <select class="form-select" id="spec" required>
+                                        <option value="">Choose...</option>
+                                        <option>Frontend Development</option>
+                                        <option>Backend Development</option>
+                                        <option>UI/UX Design</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a track.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <span class="form-label d-block">Time of Instruction</span>
+                                    <div class="form-check form-check-inline mt-2">
+                                        <input class="form-check-input" type="radio" name="time" id="timeDay" checked>
+                                        <label class="form-check-label" for="timeDay">Day</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="time" id="timeEvening">
+                                        <label class="form-check-label" for="timeEvening">Evening</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="time" id="timeAsync">
+                                        <label class="form-check-label" for="timeAsync">Asynchronous</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="goals" class="form-label">Statement of Academic Goals</label>
+                                    <textarea class="form-control" id="goals" rows="3" placeholder="Briefly describe your objectives for this development track..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="subscribe" checked>
+                                        <label class="form-check-label" for="subscribe">Subscribe to curriculum updates and framework alerts</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="reset" class="btn btn-outline-danger">Reset Form</button>
+                                <button type="submit" class="btn btn-success">Submit Registration</button>
+                            </div>
+                            <div id="formSuccess" class="alert alert-success mt-3 d-none" role="alert">
+                                Registration submitted successfully (demo).
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white-50 text-center py-3 mt-4">
+        <small>© 2026 EduPortal. Responsive dashboard built with Bootstrap 5.3 · Pavlo Demchuk</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Bootstrap form validation
+        const form = document.getElementById('regForm');
+        const success = document.getElementById('formSuccess');
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            success.classList.add('d-none');
+            if (form.checkValidity()) {
+                success.classList.remove('d-none');
+                form.classList.remove('was-validated');
+                form.reset();
+            } else {
+                form.classList.add('was-validated');
+            }
+        });
+        form.addEventListener('reset', () => {
+            form.classList.remove('was-validated');
+        });
+    </script>
+</body>
+</html>
