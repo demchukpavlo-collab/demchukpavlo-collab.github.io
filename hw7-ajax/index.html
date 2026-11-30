@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Task — Аналізатор курсу валют НБУ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Аналізатор курсу валют</h1>
+        <p class="subtitle">Дані: Національний банк України (bank.gov.ua) · AJAX (Fetch API) · MVC · Chart.js</p>
+
+        <form id="paramsForm">
+            <fieldset>
+                <legend>Parameters</legend>
+                <label>Currency
+                    <select id="currency">
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                    </select>
+                </label>
+                <label>Start:
+                    <input type="date" id="startDate" required>
+                </label>
+                <label>End:
+                    <input type="date" id="endDate" required>
+                </label>
+                <button type="button" id="tableBtn">Table</button>
+                <button type="submit" id="chartBtn">Chart</button>
+            </fieldset>
+        </form>
+
+        <p id="status" class="status" role="status"></p>
+
+        <section id="chartSection" class="output">
+            <canvas id="chart" aria-label="Графік курсу валюти"></canvas>
+        </section>
+
+        <section id="tableSection" class="output hidden">
+            <table>
+                <thead>
+                    <tr><th>Дата</th><th>Валюта</th><th>Курс, грн</th><th>Зміна</th></tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </section>
+
+        <p><a href="../">← На головну</a></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/view.js"></script>
+    <script src="js/controller.js"></script>
+    <script>
+        new CurrencyController(new CurrencyModel(), new CurrencyView());
+    </script>
+</body>
+</html>
